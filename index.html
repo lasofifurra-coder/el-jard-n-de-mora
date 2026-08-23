@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Jardín de Mora | Pastelería Artesanal</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind Config for Theme Customization -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mora-pink-light': '#FFF0F5',
+                        'mora-pink': '#F4B6C2',
+                        'mora-pink-dark': '#E0859A',
+                        'mora-beige': '#FFFDF9',
+                        'mora-cream': '#FDF6ED',
+                        'mora-brown': '#5C3D2E',
+                        'mora-brown-light': '#8C6250',
+                        'mora-green': '#A8C3A8',
+                    },
+                    fontFamily: {
+                        'fredoka': ['Fredoka', 'sans-serif'],
+                        'quicksand': ['Quicksand', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(224, 133, 154, 0.15)',
+                        'cute': '0 4px 20px rgba(92, 61, 46, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFFDF9;
+            color: #5C3D2E;
+        }
+        
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #F4B6C2;
+            border-radius: 10px;
+        }
+
+        .hero-pattern {
+            background-color: #FFF0F5;
+            background-image: radial-gradient(#F4B6C2 1.2px, transparent 1.2px), radial-gradient(#F4B6C2 1.2px, #FFF0F5 1.2px);
+            background-size: 48px 48px;
+            background-position: 0 0, 24px 24px;
+        }
+
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .animate-pulse-subtle {
+            animation: pulse-subtle 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between custom-scrollbar selection:bg-mora-pink selection:text-white">
+
+    <header class="sticky top-0 z-40 bg-mora-beige/95 backdrop-blur-md border-b border-mora-pink/30 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo Brand -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-12 h-12 rounded-full bg-mora-pink-light border-2 border-mora-pink flex items-center justify-center shadow-sm overflow-hidden group-hover:scale-105 transition-transform p-0.5">
+                    <img src="18 sin título_2.jpg" alt="Logo El Jardín de Mora" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='18 sin título.jpg';">
+                </div>
+                <div>
+                    <span class="font-heading font-bold text-xl sm:text-2xl text-mora-brown tracking-wide block leading-none">
+                        El Jardín de Mora
+                    </span>
+                    <span class="text-xs text-mora-brown-light font-medium tracking-wider">PASTELERÍA ARTESANAL</span>
+                </div>
+            </a>
+
+            <!-- Navigation Links & Cart Button -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <nav class="hidden md:flex items-center gap-6 font-semibold text-mora-brown text-sm">
+                    <a href="#menu" class="hover:text-mora-pink-dark transition-colors">Menú en Stock</a>
+                    <a href="#personalizados" class="hover:text-mora-pink-dark transition-colors">Pedidos Especiales</a>
+                    <a href="#nosotros" class="hover:text-mora-pink-dark transition-colors">Sobre Mora</a>
+                    <a href="#contacto" class="hover:text-mora-pink-dark transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Instagram Link -->
+                <a href="https://instagram.com/el.jardin.de.mora1" target="_blank" rel="noopener noreferrer" 
+                   class="p-2.5 rounded-full bg-mora-pink-light text-mora-pink-dark hover:bg-mora-pink hover:text-white transition-all duration-300 shadow-sm flex items-center justify-center"
+                   title="Síguenos en Instagram @el.jardin.de.mora1">
+                    <i class="fa-brands fa-instagram text-lg"></i>
+                </a>
+
+                <!-- WhatsApp Link -->
+                <a href="https://wa.me/541150161630?text=Hola%20El%20Jard%C3%ADn%20de%20Mora!%20Quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener noreferrer" 
+                   class="p-2.5 rounded-full bg-emerald-100 text-emerald-600 hover:bg-emerald-500 hover:text-white transition-all duration-300 shadow-sm flex items-center justify-center"
+                   title="Contactar por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                </a>
+
+                <!-- Cart Toggle Button -->
+                <button id="cart-btn" onclick="toggleCart()" 
+                        class="relative bg-mora-brown text-white px-4 py-2.5 rounded-full font-semibold text-sm flex items-center gap-2 hover:bg-mora-brown-light transition-all duration-300 shadow-md active:scale-95">
+                    <i class="fa-solid fa-basket-shopping text-mora-pink"></i>
+                    <span class="hidden sm:inline">Tu Pedido</span>
+                    <span id="cart-badge" class="bg-mora-pink-dark text-white text-xs px-2 py-0.5 rounded-full font-bold min-w-[20px] text-center shadow-sm">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <section class="hero-pattern py-12 lg:py-20 border-b border-mora-pink/30 relative overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    
+                    <!-- Text Side -->
+                    <div class="space-y-6 text-center md:text-left z-10">
+                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-mora-pink/40 text-mora-brown text-xs sm:text-sm font-semibold shadow-sm">
+                            <i class="fa-solid fa-heart text-mora-pink-dark"></i>
+                            <span>Hecho con amor y patas de perrito 🐾</span>
+                        </div>
+                        
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-mora-brown leading-tight">
+                            Bocados dulces que alegran el alma 💕
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-mora-brown-light leading-relaxed max-w-lg mx-auto md:mx-0 font-medium">
+                            Pastelería artesanal horneada con el corazón para acompañar tus meriendas, festejos y momentos dulces.
+                        </p>
+
+                        <div class="pt-2 flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
+                            <a href="#menu" class="w-full sm:w-auto px-7 py-3.5 bg-mora-pink-dark hover:bg-mora-pink text-white font-bold rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center gap-2 text-base group">
+                                <span>Ver Stock Disponible</span>
+                                <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                            </a>
+                            <a href="https://wa.me/541150161630?text=Hola%20El%20Jard%C3%ADn%20de%20Mora!%20Quisiera%20hacer%20un%20pedido" 
+                               target="_blank" rel="noopener noreferrer"
+                               class="w-full sm:w-auto px-6 py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-2xl shadow-md transition-all duration-300 flex items-center justify-center gap-2 text-base">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>Escribinos al WA</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Logo Display Side -->
+                    <div class="flex justify-center z-10">
+                        <div class="relative w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+                            <!-- Outer decorative border -->
+                            <div class="absolute inset-0 bg-white rounded-full border-4 border-mora-pink shadow-xl animate-pulse-subtle"></div>
+                            <div class="absolute -inset-3 bg-mora-pink/20 rounded-full blur-xl -z-10"></div>
+                            
+                            <!-- Logo Image -->
+                            <div class="absolute inset-3 rounded-full overflow-hidden border-2 border-mora-pink-dark shadow-inner">
+                                <img src="18 sin título_2.jpg" alt="El Jardín de Mora Logo" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='18 sin título.jpg';">
+                            </div>
+
+                            <!-- Floating Badges -->
+                            <div class="absolute -top-2 right-2 bg-white px-3 py-1.5 rounded-full shadow-md border border-mora-pink/50 text-xs font-bold text-mora-brown flex items-center gap-1.5">
+                                <span>✨ Recetas Artesanales</span>
+                            </div>
+                            <div class="absolute -bottom-2 left-2 bg-white px-3 py-1.5 rounded-full shadow-md border border-mora-pink/50 text-xs font-bold text-mora-brown flex items-center gap-1.5">
+                                <span>🍰 100% Caserito</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="personalizados" class="bg-gradient-to-r from-mora-pink-light via-mora-cream to-mora-pink-light py-8 border-b border-mora-pink/30">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <div class="bg-white p-6 rounded-3xl border-2 border-dashed border-mora-pink shadow-cute flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 text-left">
+                        <div class="w-14 h-14 rounded-2xl bg-mora-pink-light flex-shrink-0 flex items-center justify-center text-mora-pink-dark text-2xl shadow-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading font-bold text-lg text-mora-brown">¿Buscás algo especial?</h3>
+                            <p class="text-xs sm:text-sm text-mora-brown-light font-medium">
+                                También realizamos <strong>pedidos personalizados</strong> (¡mientras no sean demasiado complicados! 😉). Decinos tu idea.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/541150161630?text=Hola!%20Quisiera%20consultar%20por%20un%20pedido%20personalizado" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="whitespace-nowrap px-5 py-3 bg-mora-pink-dark hover:bg-mora-brown text-white font-bold rounded-xl text-sm transition-all shadow-sm flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Consultar Idea</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="py-16 bg-mora-beige">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-mora-pink-dark font-bold text-xs sm:text-sm tracking-wider uppercase bg-mora-pink-light px-3.5 py-1 rounded-full border border-mora-pink/30">
+                        Disponibles Ahora
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-mora-brown mt-3">
+                        Nuestra Carta en Stock
+                    </h2>
+                    <p class="text-mora-brown-light text-sm sm:text-base mt-2 font-medium">
+                        Elegí tus delicias favoritas, sumalas a tu pedido y mandanos la lista directamente por WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8" id="product-grid">
+                    <!-- Dynamic rendering by JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <section id="nosotros" class="py-16 bg-mora-pink-light/50 border-y border-mora-pink/30">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-cute border border-mora-pink/40 flex flex-col md:flex-row items-center gap-8">
+                    
+                    <div class="w-full md:w-1/3 flex justify-center">
+                        <div class="w-48 h-48 sm:w-56 sm:h-56 rounded-full border-4 border-mora-pink p-1 shadow-md relative transform -rotate-2 hover:rotate-0 transition-transform duration-300 bg-white">
+                            <img src="18 sin título_2.jpg" alt="Mora Logo" class="w-full h-full object-cover rounded-full" onerror="this.onerror=null; this.src='18 sin título.jpg';">
+                        </div>
+                    </div>
+
+                    <div class="w-full md:w-2/3 space-y-4 text-center md:text-left">
+                        <span class="text-mora-pink-dark font-bold text-xs uppercase tracking-widest">Nuestra Historia</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-mora-brown">El Jardín de Mora 🌸</h2>
+                        <p class="text-mora-brown-light text-sm sm:text-base leading-relaxed font-medium">
+                            En <strong>El Jardín de Mora</strong> preparamos cada producto con dedicación artesanal, materia prima seleccionada y el toque casero único que hace que cada bocado sea inolvidable.
+                        </p>
+                        <p class="text-mora-brown-light text-sm sm:text-base leading-relaxed font-medium">
+                            Mora, nuestra amada compañera de cuatro patas, nos inspira día a día a crear un espacio tierno, cálido y lleno de dulzura. ¡Gracias por elegirnos!
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3 justify-center md:justify-start text-xs font-semibold text-mora-brown">
+                            <span class="bg-mora-pink-light px-3 py-1.5 rounded-full border border-mora-pink/40">❤️ Horneado Diario</span>
+                            <span class="bg-mora-pink-light px-3 py-1.5 rounded-full border border-mora-pink/40">✨ Ingredientes de Calidad</span>
+                            <span class="bg-mora-pink-light px-3 py-1.5 rounded-full border border-mora-pink/40">🐾 Pedidos Especiales</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="py-16 bg-mora-beige">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="bg-gradient-to-br from-mora-pink-light to-mora-cream rounded-3xl p-8 sm:p-12 border border-mora-pink/50 shadow-cute space-y-6">
+                    
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto text-mora-pink-dark text-3xl shadow-sm border border-mora-pink/40">
+                        <i class="fa-solid fa-heart-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <h2 class="text-3xl font-bold text-mora-brown">¿Tenés alguna duda o query?</h2>
+                        <p class="text-mora-brown-light text-base mt-2 max-w-lg mx-auto font-medium">
+                            Ponete en contacto directo por nuestras redes o WhatsApp. ¡Te respondemos en el acto!
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto pt-2">
+                        <!-- WhatsApp Link Button -->
+                        <a href="https://wa.me/541150161630?text=Hola%20El%20Jard%C3%ADn%20de%20Mora!%20Tengo%20una%20consulta" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="bg-emerald-500 hover:bg-emerald-600 text-white font-bold p-4 rounded-2xl shadow-md transition-all duration-300 flex items-center justify-center gap-3 group">
+                            <i class="fa-brands fa-whatsapp text-2xl group-hover:scale-110 transition-transform"></i>
+                            <div class="text-left">
+                                <div class="text-xs text-emerald-100 font-medium">Escribinos a WhatsApp</div>
+                                <div class="text-sm font-bold">+54 11 5016-1630</div>
+                            </div>
+                        </a>
+
+                        <!-- Instagram Link Button -->
+                        <a href="https://instagram.com/el.jardin.de.mora1" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="bg-gradient-to-r from-purple-500 via-pink-500 to-orange-400 hover:opacity-95 text-white font-bold p-4 rounded-2xl shadow-md transition-all duration-300 flex items-center justify-center gap-3 group">
+                            <i class="fa-brands fa-instagram text-2xl group-hover:scale-110 transition-transform"></i>
+                            <div class="text-left">
+                                <div class="text-xs text-pink-100 font-medium">Seguinos en Instagram</div>
+                                <div class="text-sm font-bold">@el.jardin.de.mora1</div>
+                            </div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="cart-drawer-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/40 backdrop-blur-xs z-50 opacity-0 pointer-events-none transition-opacity duration-300"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Cart Header -->
+        <div class="p-5 bg-mora-pink-light border-b border-mora-pink/40 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-basket-shopping text-mora-pink-dark text-xl"></i>
+                <h3 class="font-heading font-bold text-xl text-mora-brown">Tu Pedido</h3>
+            </div>
+            <button onclick="toggleCart()" class="text-mora-brown-light hover:text-mora-brown w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-container" class="flex-grow overflow-y-auto p-5 space-y-4 custom-scrollbar">
+            <!-- Items injected by JS -->
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-5 border-t border-mora-pink/30 bg-mora-beige space-y-4">
+            <div class="flex justify-between items-center text-mora-brown font-bold text-base">
+                <span>Total estimado:</span>
+                <span id="cart-total" class="text-xl text-mora-pink-dark">$0</span>
+            </div>
+
+            <p class="text-xs text-mora-brown-light font-medium text-center">
+                Se abrirá tu WhatsApp con el resumen listo para enviar.
+            </p>
+
+            <button id="send-order-btn" onclick="sendOrderToWhatsApp()" 
+                    class="w-full bg-emerald-500 hover:bg-emerald-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-bold py-3.5 px-4 rounded-2xl shadow-lg transition-all duration-300 flex items-center justify-center gap-2 text-base">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>Enviar Pedido por WhatsApp</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/541150161630?text=Hola!%20Quisiera%20hacer%20un%20pedido%20en%20El%20Jard%C3%ADn%20de%20Mora" 
+       target="_blank" rel="noopener noreferrer"
+       class="fixed bottom-6 right-6 z-30 bg-emerald-500 text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center text-3xl hover:bg-emerald-600 hover:scale-110 active:scale-95 transition-all duration-300"
+       title="Chatear por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-mora-brown text-mora-pink-light py-10 border-t-4 border-mora-pink">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8 text-center md:text-left">
+                
+                <!-- Brand Info -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-center md:justify-start gap-3">
+                        <img src="18 sin título_2.jpg" alt="Logo" class="w-8 h-8 rounded-full border border-mora-pink object-cover" onerror="this.onerror=null; this.src='18 sin título.jpg';">
+                        <span class="font-heading font-bold text-xl text-white">El Jardín de Mora</span>
+                    </div>
+                    <p class="text-xs text-mora-pink-light/80 leading-relaxed max-w-xs mx-auto md:mx-0">
+                        Pastelería artesanal horneada con el corazón. Llenando de dulzura tus días.
+                    </p>
+                </div>
+
+                <!-- Fast Links -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-3">Redes & Contacto</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>
+                            <a href="https://wa.me/541150161630" target="_blank" class="hover:text-mora-pink transition-colors inline-flex items-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp: +54 11 5016-1630
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/el.jardin.de.mora1" target="_blank" class="hover:text-mora-pink transition-colors inline-flex items-center gap-2">
+                                <i class="fa-brands fa-instagram text-pink-400"></i> Instagram: @el.jardin.de.mora1
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Hours & Location -->
+                <div>
+                    <h4 class="font-heading font-bold text-white text-base mb-3">Entregas & Pedidos</h4>
+                    <p class="text-xs text-mora-pink-light/80 leading-relaxed">
+                        🌸 Stock disponible diariamente.<br>
+                        🎨 Consultanos por encargos personalizados.<br>
+                        ✨ Entregas y puntos de encuentro a coordinar.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="border-t border-mora-brown-light/40 pt-6 text-center text-xs text-mora-pink-light/60">
+                <p>© 2026 El Jardín de Mora. Todos los derechos reservados. Hecho con ❤️</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const products = [
+            {
+                id: 'magdalenas',
+                name: 'Magdalenas Caseras',
+                price: 1500,
+                unit: 'x 6 unidades',
+                description: 'Esponjosas, suaves y deliciosas. Perfección absoluta para acompañar tus tardes de mate o café.',
+                icon: 'fa-cookie',
+                badge: 'Popular'
+            },
+            {
+                id: 'cookies-choco',
+                name: 'Cookies de Chocolate',
+                price: 1800,
+                unit: 'x 6 unidades',
+                description: 'Crocantes por fuera, húmedas por dentro y cargadas con chips de chocolate tentadores.',
+                icon: 'fa-cookie-bite',
+                badge: 'Favorito'
+            },
+            {
+                id: 'cookies-redvelvet',
+                name: 'Cookies de Red Velvet',
+                price: 2000,
+                unit: 'x 6 unidades',
+                description: 'Con su característico color intenso, toque de cacao y deliciosos chispas de chocolate blanco.',
+                icon: 'fa-heart',
+                badge: 'Especial'
+            },
+            {
+                id: 'postre-cheesecake',
+                name: 'Postre de Cheesecake',
+                price: 2500,
+                unit: 'En vaso individual',
+                description: 'Suave crema de queso sobre crujiente masa de galletita y exquisita salsa casera de frutos rojos.',
+                icon: 'fa-glass-water',
+                badge: 'Imperdible'
+            },
+            {
+                id: 'cheesecake',
+                name: 'Cheesecake Entero',
+                price: 9500,
+                unit: 'Torta entera (8-10 porciones)',
+                description: 'La versión tradicional horneada, suave, cremosa y terminada con generosa mermelada artesanal.',
+                icon: 'fa-cake-candles',
+                badge: 'Para Compartir'
+            },
+            {
+                id: 'tortas-fritas',
+                name: 'Tortas Fritas',
+                price: 1200,
+                unit: 'x docena',
+                description: 'Bien doraditas y crujientes. La clásica compañía criolla para tus meriendas.',
+                icon: 'fa-sun',
+                badge: 'Clásico Criollo'
+            },
+            {
+                id: 'pastelitos',
+                name: 'Pastelitos Artesanales',
+                price: 2800,
+                unit: 'x 6 unidades (Membrillo/Batata)',
+                description: 'Masa hojaldrada super crujiente, bien glaseados y rellenos con abundante dulce.',
+                icon: 'fa-star',
+                badge: 'Tradicional'
+            },
+            {
+                id: 'pastafrola',
+                name: 'Pastafrola Casera',
+                price: 4500,
+                unit: 'Torta entera',
+                description: 'Masa tierna de vainilla con enrejado clásico y relleno abundante de membrillo o batata.',
+                icon: 'fa-pie-chart',
+                badge: 'Infaltable'
+            },
+            {
+                id: 'bizcochuelo',
+                name: 'Bizcochuelo Esponjoso',
+                price: 3200,
+                unit: 'Unidad entera',
+                description: 'Bizcochuelo super esponjoso y húmedo, de vainilla o marmolado para compartir.',
+                icon: 'fa-bread-slice',
+                badge: 'Casero'
+            },
+            {
+                id: 'budin-limon',
+                name: 'Budín de Limón',
+                price: 3500,
+                unit: 'Unidad entera',
+                description: 'Elaborado con jugo y ralladura natural de limón fresco, cubierto con un glaseado cítrico único.',
+                icon: 'fa-lemon',
+                badge: 'Fresquito'
+            }
+        ];
+
+        let cart = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts(products);
+            updateCartUI();
+        });
+
+        // Function to render products in clean cards without photos
+        function renderProducts(items) {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+
+            items.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-3xl p-6 border border-mora-pink/30 shadow-cute hover:shadow-lg transition-all duration-300 flex flex-col justify-between group relative overflow-hidden';
+                
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <!-- Top Header inside card -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="w-12 h-12 rounded-2xl bg-mora-pink-light border border-mora-pink flex items-center justify-center text-mora-pink-dark group-hover:scale-110 transition-transform">
+                                <i class="fa-solid ${product.icon || 'fa-cookie'} text-xl"></i>
+                            </div>
+                            ${product.badge ? `
+                                <span class="bg-mora-pink-light text-mora-pink-dark border border-mora-pink/40 text-xs font-bold px-3 py-1 rounded-full shadow-xs">
+                                    ${product.badge}
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Product Content -->
+                        <div>
+                            <h3 class="font-heading font-bold text-xl text-mora-brown leading-snug">${product.name}</h3>
+                            <span class="text-xs font-semibold text-mora-pink-dark bg-mora-pink-light/60 px-2.5 py-0.5 rounded-full inline-block my-2 border border-mora-pink/20">
+                                ${product.unit}
+                            </span>
+                            <p class="text-mora-brown-light text-xs sm:text-sm leading-relaxed font-medium">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer / Price & Add Button -->
+                    <div class="pt-5 mt-4 flex items-center justify-between border-t border-mora-pink/20">
+                        <div>
+                            <span class="text-xs text-mora-brown-light font-semibold block">Precio</span>
+                            <span class="font-heading font-bold text-2xl text-mora-brown">$${product.price.toLocaleString('es-AR')}</span>
+                        </div>
+
+                        <button onclick="addToCart('${product.id}')" 
+                                class="bg-mora-pink-light hover:bg-mora-pink-dark text-mora-pink-dark hover:text-white border border-mora-pink px-4 py-2.5 rounded-2xl font-bold text-sm transition-all duration-300 flex items-center gap-2 active:scale-95 shadow-xs">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                            <span>Agregar</span>
+                        </button>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+
+            const comingSoonCard = document.createElement('div');
+            comingSoonCard.className = 'bg-gradient-to-br from-mora-pink-light/80 via-white to-mora-cream rounded-3xl p-6 border-2 border-dashed border-mora-pink shadow-sm flex flex-col items-center justify-center text-center space-y-3 relative overflow-hidden group min-h-[220px]';
+            comingSoonCard.innerHTML = `
+                <div class="w-14 h-14 rounded-full bg-white border border-mora-pink flex items-center justify-center text-mora-pink-dark text-2xl shadow-sm group-hover:rotate-12 transition-transform">
+                    🌸
+                </div>
+                <div>
+                    <h3 class="font-heading font-bold text-xl text-mora-brown">¡Muchos más pronto!</h3>
+                    <p class="text-xs sm:text-sm text-mora-brown-light font-medium mt-1 max-w-xs mx-auto">
+                        Estamos probando e incorporando nuevas recetas caseras para sumar al catálogo.
+                    </p>
+                </div>
+                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-mora-pink-dark bg-white px-3.5 py-1 rounded-full border border-mora-pink/40 shadow-xs">
+                    <i class="fa-solid fa-sparkles"></i> Próximamente
+                </span>
+            `;
+            grid.appendChild(comingSoonCard);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+            
+            // Auto open cart drawer
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('translate-x-full')) {
+                toggleCart();
+            }
+        }
+
+        function updateQuantity(productId, change) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const totalEl = document.getElementById('cart-total');
+            const sendBtn = document.getElementById('send-order-btn');
+
+            const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            badge.textContent = totalCount;
+            totalEl.textContent = `$${totalPrice.toLocaleString('es-AR')}`;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-mora-brown-light space-y-3">
+                        <i class="fa-solid fa-basket-shopping text-4xl text-mora-pink-dark/40"></i>
+                        <p class="font-medium text-sm">Tu pedido está vacío por ahora.</p>
+                        <p class="text-xs text-mora-brown-light/70">¡Seleccioná tus favoritos para agregar al pedido!</p>
+                    </div>
+                `;
+                sendBtn.disabled = true;
+                return;
+            }
+
+            sendBtn.disabled = false;
+            container.innerHTML = '';
+
+            cart.forEach(item => {
+                const itemEl = document.createElement('div');
+                itemEl.className = 'flex items-center justify-between bg-mora-pink-light/40 p-3.5 rounded-2xl border border-mora-pink/30';
+
+                itemEl.innerHTML = `
+                    <div class="flex-grow pr-2">
+                        <h4 class="font-heading font-bold text-sm text-mora-brown">${item.name}</h4>
+                        <div class="text-xs text-mora-pink-dark font-semibold">
+                            $${item.price.toLocaleString('es-AR')} c/u
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-white rounded-xl border border-mora-pink/40 shadow-xs">
+                            <button onclick="updateQuantity('${item.id}', -1)" class="w-7 h-7 text-mora-brown hover:text-mora-pink-dark font-bold flex items-center justify-center">
+                                -
+                            </button>
+                            <span class="w-6 text-center text-xs font-bold text-mora-brown">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.id}', 1)" class="w-7 h-7 text-mora-brown hover:text-mora-pink-dark font-bold flex items-center justify-center">
+                                +
+                            </button>
+                        </div>
+
+                        <button onclick="removeFromCart('${item.id}')" class="text-mora-brown-light hover:text-red-500 p-1">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                `;
+
+                container.appendChild(itemEl);
+            });
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-drawer-overlay');
+
+            drawer.classList.toggle('translate-x-full');
+            overlay.classList.toggle('opacity-0');
+            overlay.classList.toggle('pointer-events-none');
+        }
+
+        function sendOrderToWhatsApp() {
+            if (cart.length === 0) return;
+
+            const phone = "541150161630";
+            let message = "🌸 *NUEVO PEDIDO - EL JARDÍN DE MORA* 🌸\n\n";
+            message += "Hola! Quisiera encargar los siguientes productos:\n\n";
+
+            let total = 0;
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                message += `• *${item.quantity}x* ${item.name} ($${itemTotal.toLocaleString('es-AR')})\n`;
+            });
+
+            message += `\n💵 *Total Estimado:* $${total.toLocaleString('es-AR')}\n\n`;
+            message += "¡Quedo a la espera para coordinar la entrega! Muchas gracias 🐾";
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${phone}?text=${encodedMessage}`;
+
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
